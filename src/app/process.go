@@ -232,7 +232,7 @@ func (p *Process) getProcessStarter() func() error {
 			}
 		}
 
-		if p.procConf.IsElevated && p.isTuiEnabled {
+		if (p.procConf.IsElevated || p.procConf.IsStdinOpen) && p.isTuiEnabled {
 			stdin, err := p.command.StdinPipe()
 			if err != nil {
 				log.Error().Err(err).Msg("Failed to get stdin pipe")

@@ -7,6 +7,7 @@ import (
 	"github.com/f1bonacc1/process-compose/src/api"
 	"github.com/f1bonacc1/process-compose/src/pclog"
 	"github.com/f1bonacc1/process-compose/src/types"
+	"io"
 	"net"
 	"net/http"
 	"sync"
@@ -103,6 +104,10 @@ func (p *PcClient) GetProcessInfo(name string) (*types.ProcessConfig, error) {
 
 func (p *PcClient) GetProcessPorts(name string) (*types.ProcessPorts, error) {
 	return p.getProcessPorts(name)
+}
+
+func (p *PcClient) GetProcessStdin(name string) (io.WriteCloser, error) {
+	return nil, errors.New("get process stdin not allowed for PC client")
 }
 
 func (p *PcClient) GetProcessState(name string) (*types.ProcessState, error) {

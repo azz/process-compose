@@ -1044,6 +1044,9 @@ const docTemplate = `{
                 "isTty": {
                     "type": "boolean"
                 },
+                "isStdinOpen": {
+                    "type": "boolean"
+                },
                 "launchTimeout": {
                     "type": "integer"
                 },

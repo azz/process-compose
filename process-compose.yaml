@@ -148,3 +148,13 @@ processes:
   dot_env_test:
     command: "echo val from .env: $${FOO}"
     is_dotenv_disabled: true
+
+  stdin:
+    command: 'tee log.log'
+    is_stdin_open: true
+    is_tty: true
+
+  irb:
+    command: 'irb'
+    is_stdin_open: true
+    is_tty: true

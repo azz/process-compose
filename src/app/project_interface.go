@@ -3,6 +3,7 @@ package app
 import (
 	"github.com/f1bonacc1/process-compose/src/pclog"
 	"github.com/f1bonacc1/process-compose/src/types"
+	"io"
 )
 
 // IProject holds all the functions from the project struct that are being consumed by the tui package
@@ -28,6 +29,7 @@ type IProject interface {
 	RestartProcess(name string) error
 	ScaleProcess(name string, scale int) error
 	GetProcessPorts(name string) (*types.ProcessPorts, error)
+	GetProcessStdin(name string) (io.WriteCloser, error)
 	SetProcessPassword(name string, password string) error
 	UpdateProject(project *types.Project) (map[string]string, error)
 	UpdateProcess(updated *types.ProcessConfig) error

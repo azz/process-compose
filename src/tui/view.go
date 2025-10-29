@@ -3,6 +3,7 @@ package tui
 import (
 	"context"
 	"fmt"
+	"io"
 	"os"
 	"os/signal"
 	"regexp"
@@ -302,6 +303,50 @@ func (pv *pcView) onAppKey(event *tcell.EventKey) *tcell.EventKey {
 }
 
 func (pv *pcView) onMainGridKey(event *tcell.EventKey) *tcell.EventKey {
+	// HACK: there would need to be a new "mode" or something to enter into
+	// "interactive" mode instead of just hijacking input...
+	// Also this is a super unreliable way to handle the process, it'd be better
+	// to just pipe a raw os.Stdin through to the subprocess mebbe.
+	name := pv.getSelectedProcName()
+	stdin, err := pv.project.GetProcessStdin(name)
+
+	if err != nil || stdin == nil {
+		log.Err(err).Msg("failed to write to stdin")
+		return event
+	}
+
+	var input []byte
+	if event.Rune() != 0 {
+		// Regular 'ol character
+		input = []byte(string(event.Rune()))
+	} else {
+		switch event.Key() {
+		case tcell.KeyEnter:
+			input = []byte("\r\n")
+		case tcell.KeyBackspace2, tcell.KeyBackspace:
+			input = []byte{8} // ASCII backspace
+		case tcell.KeyTab:
+			input = []byte{'\t'}
+		// Arrow keys send ANSI escape codes.
+		case tcell.KeyUp:
+			input = []byte("\033[A")
+		case tcell.KeyDown:
+			input = []byte("\033[B")
+		case tcell.KeyRight:
+			input = []byte("\033[C")
+		case tcell.KeyLeft:
+			input = []byte("\033[D")
+		}
+	}
+
+	if len(input) > 0 {
+		if _, err := stdin.Write(input); err != nil && err != io.ErrClosedPipe {
+			// lol
+		}
+		pv.logsText.Flush()
+		return nil
+	}
+
 	switch event.Key() {
 	case pv.shortcuts.ShortCutKeys[ActionLogSelection].key:
 		if !config.IsLogSelectionOn() {

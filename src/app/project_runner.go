@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"os"
 	"os/user"
 	"path"
@@ -493,6 +494,14 @@ func (p *ProjectRunner) GetProcessPorts(name string) (*types.ProcessPorts, error
 		return nil, err
 	}
 	return ports, nil
+}
+
+func (p *ProjectRunner) GetProcessStdin(name string) (io.WriteCloser, error) {
+	proc := p.getRunningProcess(name)
+	if proc == nil {
+		return nil, fmt.Errorf("can't get stdin: process %s is not running", name)
+	}
+	return proc.stdin, nil
 }
 
 func (p *ProjectRunner) SetProcessPassword(name, pass string) error {

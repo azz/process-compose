@@ -46,6 +46,7 @@ type (
 		Vars              Vars                   `yaml:"vars,omitempty"`
 		IsForeground      bool                   `yaml:"is_foreground,omitempty"`
 		IsTty             bool                   `yaml:"is_tty,omitempty"`
+		IsStdinOpen       bool                   `yaml:"is_stdin_open,omitempty"`
 		IsElevated        bool                   `yaml:"is_elevated,omitempty"`
 		LaunchTimeout     int                    `yaml:"launch_timeout_seconds,omitempty"`
 		IsDisabled        string                 `yaml:"is_disabled,omitempty"`
